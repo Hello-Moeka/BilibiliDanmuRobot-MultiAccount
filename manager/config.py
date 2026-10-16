@@ -8,9 +8,6 @@ ACCOUNTS_DIR = os.path.join(BASE_DIR, "accounts")
 TEMPLATE_DIR = os.path.join(DATA_DIR, "template")  # 干净模板（exe + 默认 yaml + 骨架）
 DB_PATH = os.path.join(DATA_DIR, "manager.db")
 
-# 默认的待导入 zip（用户手动部署的备份包）
-DEFAULT_ZIP_PATH = os.path.join(BASE_DIR, "花花Bot.zip")
-
 # 默认启动的程序名（GUI 版，会弹窗；可改 CLI 二进制实现无头运行）
 DEFAULT_EXE_NAME = "GUI-BilibiliDanmuRobot.exe"
 

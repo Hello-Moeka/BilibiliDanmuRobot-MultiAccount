@@ -4,12 +4,11 @@
 
 {% if not template_ready %}
 <div class="alert alert-warning">
-  模板未就绪。请先在「总览」页点击「从 zip 导入」，程序会自动解出干净模板供复制。
-  或将一份干净的 BilibiliDanmuRobot 目录（含 <code>GUI-BilibiliDanmuRobot.exe</code> 与 <code>etc/bilidanmaku-api.yaml</code>）放入 <code>data/template/</code>。
+  模板未就绪。请将新版 <code>GUI-BilibiliDanmuRobot.exe</code> 和默认 <code>etc/bilidanmaku-api.yaml</code> 放入 <code>data/template/</code>。
 </div>
 {% else %}
 <div class="alert alert-info small">
-  模板就绪{% if template_version %}（版本 {{ template_version }}）{% endif %}。新增流程：<b>建目录 → 复制 exe 与默认配置</b>，<b>不写配置/不写 Token</b>。
+  模板就绪。新增流程：<b>建目录 → 复制 exe 与默认配置</b>，<b>不写配置/不写 Token</b>。
   创建后请点「启动」打开 GUI，在 GUI 内自行填写房间号、机器人名并扫码登录。
 </div>
 {% endif %}

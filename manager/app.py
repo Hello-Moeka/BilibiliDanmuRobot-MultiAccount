@@ -1,4 +1,4 @@
-"""Flask 主程序：整合账号导入、新增、进程管理、Token、盲盒看板、日志。"""
+"""Flask 主程序：整合账号管理、进程控制、Token、盲盒看板与日志。"""
 import os
 import sys
 
@@ -13,7 +13,7 @@ import config_reader
 import log_viewer
 import process_manager
 import token_manager
-from config import DEFAULT_ZIP_PATH, HOST, PORT, TEMPLATE_DIR
+from config import HOST, PORT
 from db import init_db
 
 app = Flask(__name__)
@@ -31,14 +31,14 @@ def dashboard():
     for a in accounts:
         a["running"] = status.get(a["id"], {}).get("running", False)
         a["pid"] = status.get(a["id"], {}).get("pid")
-    return render_template("dashboard.html", accounts=accounts, zip_path=DEFAULT_ZIP_PATH)
+    return render_template("dashboard.html", accounts=accounts)
 
 
 @app.route("/deploy")
 def deploy_page():
     tpl = account_manager._find_template_files()
     ready = bool(tpl.get("exe") and tpl.get("yaml"))
-    return render_template("deploy.html", template_ready=ready, template_version=account_manager._template_version())
+    return render_template("deploy.html", template_ready=ready)
 
 
 @app.route("/accounts/<int:account_id>")
@@ -57,7 +57,7 @@ def blindbox_page():
 
 
 # --------------------------------------------------------------------------- #
-# 账号 JSON / 导入 / 新增 / 刷新
+# 账号 JSON / 新增 / 刷新
 # --------------------------------------------------------------------------- #
 @app.route("/api/accounts")
 def api_accounts():
@@ -67,31 +67,6 @@ def api_accounts():
         a["running"] = status.get(a["id"], {}).get("running", False)
         a["pid"] = status.get(a["id"], {}).get("pid")
     return jsonify(accounts)
-
-
-@app.route("/api/zip/preview")
-def api_zip_preview():
-    zip_path = (request.args.get("zip_path") or DEFAULT_ZIP_PATH).strip()
-    try:
-        result = account_manager.scan_zip(zip_path)
-        return jsonify(result)
-    except Exception as e:
-        return jsonify({"ok": False, "msg": str(e)}), 400
-
-
-@app.route("/api/accounts/import-zip", methods=["POST"])
-def api_import_zip():
-    zip_path = (request.form.get("zip_path") or DEFAULT_ZIP_PATH).strip()
-    skip_logs = request.form.get("skip_logs", "1") == "1"
-    if not os.path.exists(zip_path):
-        return jsonify({"ok": False, "msg": f"zip 不存在：{zip_path}"}), 400
-    r = account_manager.import_all(zip_path, skip_logs=skip_logs)
-    return jsonify(r)
-
-
-@app.route("/api/import/progress")
-def api_import_progress():
-    return jsonify(account_manager.import_progress())
 
 
 @app.route("/api/accounts/create", methods=["POST"])
