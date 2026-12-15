@@ -92,4 +92,4 @@ BilibiliDanmuRobot多账号管理/
 
 ## 许可证
 
-原仓库含 `LICENSE`（GNU Affero General Public License）。面板源码与模板分发以该 LICENSE 与上游 [BilibiliDanmuRobot](https://github.com/xbclub/BilibiliDanmuRobot) 许可为准。
+原仓库含 `LICENSE`（GNU Affero General Public License v3.0 / `AGPL-3.0-only`）。面板源码与模板分发以该 LICENSE 与上游 [BilibiliDanmuRobot](https://github.com/xbclub/BilibiliDanmuRobot) 许可为准。
