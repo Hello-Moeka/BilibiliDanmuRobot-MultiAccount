@@ -1,0 +1,127 @@
+<svg viewBox="0 0 796 442" width="796" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <!-- White background canvas for GitHub dark-mode legibility -->
+  <rect x="0" y="0" width="796" height="442" fill="#ffffff"/>
+
+  <!-- Title: content left=22, right=774, center=(22+774)/2=398; y=22+16*0.75=34 -->
+  <text x="398" y="34" font-size="16" fill="#1e293b" text-anchor="middle">BilibiliDanmuRobot 多账号管理架构与数据边界</text>
+
+  <!-- Layer 1: Dashed grouping containers (x=22..254, 282..514, 542..774; y=52..398) -->
+  <rect x="22" y="52" width="232" height="346" rx="10" stroke="#94a3b8" stroke-dasharray="6,4" fill="#f8fafc"/>
+  <text x="32" y="66" font-size="11" fill="#64748b">本地控制台与管理存储</text>
+
+  <rect x="282" y="52" width="232" height="346" rx="10" stroke="#94a3b8" stroke-dasharray="6,4" fill="#f8fafc"/>
+  <text x="292" y="66" font-size="11" fill="#64748b">manager/ 核心编排层</text>
+
+  <rect x="542" y="52" width="232" height="346" rx="10" stroke="#94a3b8" stroke-dasharray="6,4" fill="#f8fafc"/>
+  <text x="552" y="66" font-size="11" fill="#64748b">accounts/&lt;昵称&gt;/ 隔离实例</text>
+
+  <!-- Layer 2: Connectors (5px start clearance, 11px end clearance) -->
+  <!-- Row 1: Col 1 (239) -> Col 2 (297) -> Col 3 (557) -->
+  <path d="M244,109 L 286,109" fill="none" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <path d="M504,109 L 546,109" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+
+  <!-- Row 2: Col 1 (239) -> Col 2 (297) <-> Col 3 (557) -->
+  <path d="M244,191 L 286,191" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M504,182 L 546,182" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <path d="M552,200 L 510,200" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Col 1 (239) <- Col 2 (297) <-> Col 3 (557) -->
+  <path d="M292,273 L 250,273" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M504,264 L 546,264" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M552,282 L 510,282" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 4: Col 1 (239) <- Col 2 (297) <- Col 3 (557) -->
+  <path d="M292,355 L 250,355" fill="none" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <path d="M552,355 L 510,355" fill="none" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- Vertical connectors inside columns (bottom=136/218 -> top=164/246) -->
+  <path d="M138,223 L 138,235" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M398,141 L 398,153" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <path d="M658,141 L 658,153" fill="none" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Layer 3: Solid content boxes (width=202, height=54, rx=6) -->
+  <!-- Column 1 (x=37, center=138) -->
+  <rect x="37" y="82" width="202" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="138" y="104" font-size="12" fill="#166534" text-anchor="middle">干净模板库</text>
+  <text x="138" y="122" font-size="12" fill="#166534" text-anchor="middle">data/template/ (exe+yaml)</text>
+
+  <rect x="37" y="164" width="202" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="138" y="186" font-size="12" fill="#1e40af" text-anchor="middle">Web 控制台入口</text>
+  <text x="138" y="204" font-size="12" fill="#1e40af" text-anchor="middle">run.py + app.py (8765)</text>
+
+  <rect x="37" y="246" width="202" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="138" y="268" font-size="12" fill="#166534" text-anchor="middle">管理端本地数据库</text>
+  <text x="138" y="286" font-size="12" fill="#166534" text-anchor="middle">data/manager.db (SQLite)</text>
+
+  <rect x="37" y="328" width="202" height="54" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="138" y="350" font-size="12" fill="#1e40af" text-anchor="middle">盲盒看板与只读视图</text>
+  <text x="138" y="368" font-size="12" fill="#1e40af" text-anchor="middle">Bootstrap 5 + Chart.js</text>
+
+  <!-- Column 2 (x=297, center=398) -->
+  <rect x="297" y="82" width="202" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="398" y="104" font-size="12" fill="#b45309" text-anchor="middle">账号与模板管理</text>
+  <text x="398" y="122" font-size="12" fill="#b45309" text-anchor="middle">account_manager.py</text>
+
+  <rect x="297" y="164" width="202" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="398" y="186" font-size="12" fill="#b45309" text-anchor="middle">进程启停与看门狗</text>
+  <text x="398" y="204" font-size="12" fill="#b45309" text-anchor="middle">process_manager.py</text>
+
+  <rect x="297" y="246" width="202" height="54" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="398" y="268" font-size="12" fill="#9d174d" text-anchor="middle">Token 凭证管理与校验</text>
+  <text x="398" y="286" font-size="12" fill="#9d174d" text-anchor="middle">token_manager.py</text>
+
+  <rect x="297" y="328" width="202" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="398" y="350" font-size="12" fill="#6b21a8" text-anchor="middle">只读解析与月度统计</text>
+  <text x="398" y="368" font-size="12" fill="#6b21a8" text-anchor="middle">config / log / blindbox</text>
+
+  <!-- Column 3 (x=557, center=658) -->
+  <rect x="557" y="82" width="202" height="54" rx="6" fill="#d1fae5" stroke="#22c55e"/>
+  <text x="658" y="104" font-size="12" fill="#166534" text-anchor="middle">隔离账号工作目录</text>
+  <text x="658" y="122" font-size="12" fill="#166534" text-anchor="middle">accounts/&lt;昵称&gt;/ 骨架</text>
+
+  <rect x="557" y="164" width="202" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="658" y="186" font-size="12" fill="#b45309" text-anchor="middle">受管机器人子进程</text>
+  <text x="658" y="204" font-size="12" fill="#b45309" text-anchor="middle">GUI-BilibiliDanmuRobot.exe</text>
+
+  <rect x="557" y="246" width="202" height="54" rx="6" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="658" y="268" font-size="12" fill="#9d174d" text-anchor="middle">B 站登录凭证文件</text>
+  <text x="658" y="286" font-size="12" fill="#9d174d" text-anchor="middle">bili_token.json &amp; .txt</text>
+
+  <rect x="557" y="328" width="202" height="54" rx="6" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="658" y="350" font-size="12" fill="#6b21a8" text-anchor="middle">只读配置日志与盲盒库</text>
+  <text x="658" y="368" font-size="12" fill="#6b21a8" text-anchor="middle">etc/*.yaml + db + logs</text>
+
+  <!-- Connector labels (placed >=13px above straight arrows, centered at x=268 and x=528) -->
+  <text x="268" y="94" font-size="10" fill="#64748b" text-anchor="middle">模板</text>
+  <text x="528" y="94" font-size="10" fill="#64748b" text-anchor="middle">复制</text>
+  <text x="268" y="176" font-size="10" fill="#64748b" text-anchor="middle">编排</text>
+  <text x="528" y="167" font-size="10" fill="#64748b" text-anchor="middle">启停</text>
+  <text x="268" y="258" font-size="10" fill="#64748b" text-anchor="middle">状态</text>
+  <text x="528" y="249" font-size="10" fill="#64748b" text-anchor="middle">读写</text>
+  <text x="268" y="340" font-size="10" fill="#64748b" text-anchor="middle">聚合</text>
+  <text x="528" y="340" font-size="10" fill="#64748b" text-anchor="middle">只读</text>
+
+  <!-- Bottom caption (y=418, bottom margin ~22px) -->
+  <text x="398" y="418" font-size="10" fill="#64748b" text-anchor="middle">红线边界：面板绝不改写 etc/bilidanmaku-api.yaml，盲盒统计以 SQLite 只读模式（?mode=ro）按主播独立聚合</text>
+</svg>
